@@ -11,17 +11,14 @@ def limpar_texto(texto):
     return texto.strip()
 
 
-# carregar dados
 with open('dados/noticias_brutas.json', 'r', encoding='utf-8') as f:
     noticias = json.load(f)
 
 
-# limpar textos
 for noticia in noticias:
     noticia['texto'] = limpar_texto(noticia['texto'])
 
 
-# salvar resultado
 with open('dados/noticias_limpas.json', 'w', encoding='utf-8') as f:
     json.dump(noticias, f, ensure_ascii=False, indent=4)
 
